@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="SOBOSLAY X GOAT — مونتاج وتحرير فيديوهات بإبداع ولمسة سينمائية.">
+  <title>SOBOSLAY X GOAT | Video Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --red: #ff1738;
+      --red2: #a90020;
+      --white: #f7f7f7;
+      --muted: #aaa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white); background: var(--bg);
+      font-family: "Tajawal", sans-serif; overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; width: 420px; height: 420px; border-radius: 50%;
+      filter: blur(115px); opacity: .22; pointer-events: none; z-index: -1;
+      background: var(--red);
+    }
+    body::before { top: -220px; right: -180px; }
+    body::after { bottom: -240px; left: -180px; opacity: .14; }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      width: min(1120px, calc(100% - 40px)); margin: auto; padding: 25px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .brand { font: 900 17px "Montserrat", sans-serif; letter-spacing: 1px; }
+    .brand span { color: var(--red); }
+    .nav { display: flex; gap: 24px; color: #c8c8c8; font-size: 15px; }
+    .nav a:hover { color: var(--red); }
+    .hero {
+      width: min(1120px, calc(100% - 40px)); min-height: 76vh; margin: auto;
+      display: grid; place-items: center; text-align: center; padding: 70px 0 90px;
+      position: relative;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: min(680px, 90vw); height: 280px;
+      background: radial-gradient(ellipse, rgba(255,23,56,.22), transparent 68%);
+      filter: blur(25px); z-index: -1;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px;
+      border: 1px solid rgba(255,23,56,.35); border-radius: 50px;
+      color: #ff8798; background: rgba(255,23,56,.07); font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+    h1 {
+      margin: 0; direction: ltr; font: 900 clamp(37px, 8vw, 82px)/1.12 "Montserrat", sans-serif;
+      letter-spacing: -2px; text-shadow: 0 0 32px rgba(255,23,56,.22);
+    }
+    h1 span { color: var(--red); }
+    .subtitle {
+      max-width: 650px; margin: 24px auto 0; color: #bdbdbd;
+      font-size: clamp(17px, 2.5vw, 21px); line-height: 1.9;
+    }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn {
+      min-width: 190px; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      padding: 15px 22px; border-radius: 12px; font-weight: 800; transition: .25s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--red); color: white; box-shadow: 0 8px 30px rgba(255,23,56,.22); }
+    .btn-secondary { border-color: #383838; background: rgba(255,255,255,.035); }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(255,23,56,.25); }
+    .btn svg { width: 21px; height: 21px; transition: transform .3s ease; }
+    .btn:hover svg { transform: scale(1.18) rotate(-5deg); }
+    .section {
+      width: min(1000px, calc(100% - 40px)); margin: 0 auto 90px; text-align: center;
+    }
+    .section h2 { font-size: 29px; margin: 0 0 12px; }
+    .section h2 span { color: var(--red); }
+    .section-intro { color: var(--muted); margin: 0 auto 28px; line-height: 1.8; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card {
+      padding: 27px 20px; border: 1px solid #252525; border-radius: 17px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      transition: .25s ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(255,23,56,.55); box-shadow: 0 12px 35px rgba(0,0,0,.3); }
+    .card-icon { color: var(--red); font-size: 27px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { color: var(--muted); margin: 0; line-height: 1.7; font-size: 15px; }
+    footer {
+      border-top: 1px solid #1d1d1d; text-align: center; color: #777;
+      padding: 25px 15px 32px; font-size: 14px;
+    }
+    footer strong { color: #ddd; direction: ltr; display: inline-block; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 700px) {
+      .topbar { flex-direction: column; padding: 20px 0; }
+      .nav { gap: 17px; font-size: 14px; }
+      .hero { min-height: 68vh; padding: 60px 0 75px; }
+      .cards { grid-template-columns: 1fr; }
+      .btn { width: min(100%, 330px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">SOBO<span>SLAY</span> X GOAT</a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عن القناة</a>
+      <a href="#links">روابطنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow reveal"><span class="live-dot"></span> عالم المونتاج والإبداع يبدأ هنا</div>
+        <h1 class="reveal">SOBOSLAY <span>X GOAT</span></h1>
+        <p class="subtitle reveal">
+          اكتشف عالماً من الإبداع في تحرير الفيديو وصناعة المونتاج.
+          مؤثرات بصرية، لمسات سينمائية، وأفكار جديدة تساعدك تطوّر محتواك.
+        </p>
+        <div class="actions reveal" id="links">
+          <a class="btn btn-primary" href="https://youtu.be/qVgsSnKXp50?si=jCn4YnTOr0_6zRrH" target="_blank" rel="noopener noreferrer" aria-label="زيارة قناة يوتيوب">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+            شاهد على YouTube
+          </a>
+          <a class="btn btn-secondary" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="تحميل الملحقات من تيليجرام">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.2 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.7 2c.9-.3 1.6.2 1.1 1.2Z"/></svg>
+            ملحقات Telegram
+          </a>
+          <a class="btn btn-secondary" href="https://whatsapp.com/channel/0029VbACMMB9Bb5rbmPoLq42" target="_blank" rel="noopener noreferrer" aria-label="متابعة قناة واتساب">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.3 5.3 4.6.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
+            تابعنا على WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="reveal">شنو كتلقى <span>عندنا؟</span></h2>
+      <p class="section-intro reveal">محتوى موجه لعشاق صناعة الفيديو والمونتاج، بخطوات وأفكار تساعدك تطلق إبداعك.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon">✦</div>
+          <h3>مونتاج احترافي</h3>
+          <p>أفكار ولمسات بصرية لتحويل لقطاتك إلى فيديوهات مميزة.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">▶</div>
+          <h3>تحرير الفيديو</h3>
+          <p>تعرف على أساليب التحرير والانتقالات والمؤثرات الإبداعية.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">⬇</div>
+          <h3>ملحقات وموارد</h3>
+          <p>تابع روابطنا للحصول على الملحقات والموارد المنشورة.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SOBOSLAY X GOAT</strong> · جميع الحقوق محفوظة © <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
